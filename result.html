@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELORA | Career Result</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://kit.fontawesome.com/6b7c1f4d4d.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            VELORA
+        </div>
+
+        <ul>
+
+            <li><a href="index.html">Home</a></li>
+
+            <li><a href="about.html">About</a></li>
+
+            <li><a href="quiz.html">Quiz</a></li>
+
+            <li><a href="resources.html">Resources</a></li>
+
+            <li><a href="contact.html">Contact</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- Hero -->
+
+    <section class="result-hero">
+
+        <h1>Your Career Result</h1>
+
+        <p>
+            Based on your answers, we analyzed your interests,
+            skills and learning style.
+        </p>
+
+    </section>
+
+    <!-- Loading -->
+
+    <div id="career-loading" class="loading-box">
+
+        <h2>Loading Your Career Result...</h2>
+
+    </div>
+
+    <!-- Main Result -->
+
+    <section id="resultContent" style="display:none;">
+
+        <div class="result-card">
+
+            <div class="progress-circle">
+
+                <div class="circle-inner">
+
+                    <h2 id="percentage">0%</h2>
+
+                    <p>Career Match</p>
+
+                </div>
+
+            </div>
+
+            <div class="career-info">
+
+                <h2 id="careerTitle">
+                    Career Recommendation
+                </h2>
+
+                <p id="careerDescription">
+                    Loading...
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Profile -->
+
+        <div class="profile-box">
+
+            <h2>Your Profile</h2>
+
+            <div class="profile-grid">
+
+                <div class="profile-item">
+
+                    <h3>Main Interest</h3>
+
+                    <p id="interestProfile"></p>
+
+                </div>
+
+                <div class="profile-item">
+
+                    <h3>Strongest Skill</h3>
+
+                    <p id="skillProfile"></p>
+
+                </div>
+
+                <div class="profile-item">
+
+                    <h3>Learning Style</h3>
+
+                    <p id="learningProfile"></p>
+
+                </div>
+
+            </div>
+
+        </div>
+             <!-- Skills Section -->
+
+        <section class="skills-section">
+
+            <h2>Skills You Should Develop</h2>
+
+            <ul id="skillsList" class="result-list">
+
+            </ul>
+
+        </section>
+
+        <!-- Career Options -->
+
+        <section class="career-section">
+
+            <h2>Recommended Careers</h2>
+
+            <ul id="careerList" class="result-list">
+
+            </ul>
+
+        </section>
+
+        <!-- AI Mentor -->
+
+        <section class="mentor-section">
+
+            <h2>🤖 AI Mentor Advice</h2>
+
+            <div class="mentor-card">
+
+                <p id="mentorText">
+                    Loading advice...
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Roadmap -->
+
+        <section class="roadmap-section">
+
+            <h2>Your Learning Roadmap</h2>
+
+            <div id="roadmap">
+
+                <div class="roadmap-item">
+                    <h3>Step 1</h3>
+                    <p>Build your basic knowledge.</p>
+                </div>
+
+                <div class="roadmap-item">
+                    <h3>Step 2</h3>
+                    <p>Practice through projects.</p>
+                </div>
+
+                <div class="roadmap-item">
+                    <h3>Step 3</h3>
+                    <p>Create your portfolio.</p>
+                </div>
+
+                <div class="roadmap-item">
+                    <h3>Step 4</h3>
+                    <p>Apply for internships or freelance work.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Buttons -->
+
+        <div class="result-buttons">
+
+            <a href="resources.html" class="btn">
+                📚 Explore Resources
+            </a>
+
+            <a href="quiz.html" class="btn">
+                🔄 Retake Quiz
+            </a>
+
+            <a href="index.html" class="btn">
+                🏠 Home
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="quiz.html">Quiz</a>
+
+            <a href="resources.html">Resources</a>
+
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+        <p>Privacy Policy</p>
+
+        <p>Terms &amp; Conditions</p>
+
+    </footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const loading = document.getElementById("career-loading");
+    const content = document.getElementById("resultContent");
+
+    const saved = localStorage.getItem("careerResult");
+
+    if (!saved) {
+        loading.innerHTML =
+            "<h2>No result found!</h2><p>Please complete the quiz first.</p>";
+        return;
+    }
+
+    const result = JSON.parse(saved);
+
+    loading.style.display = "none";
+    content.style.display = "block";
+
+    // Percentage
+    document.getElementById("percentage").innerHTML =
+        result.data.percentage + "%";
+
+    // Title
+    document.getElementById("careerTitle").innerHTML =
+        result.field;
+
+    // Description
+    document.getElementById("careerDescription").innerHTML =
+        "You have strong potential in the <b>" +
+        result.field +
+        "</b> field. Keep improving your skills and build projects to become industry ready.";
+
+    // Profile
+    document.getElementById("interestProfile").innerHTML =
+        result.field;
+
+    document.getElementById("skillProfile").innerHTML =
+        result.data.skills[0];
+
+    document.getElementById("learningProfile").innerHTML =
+        "Practical & Project Based";
+
+    // Skills
+    const skills = document.getElementById("skillsList");
+    skills.innerHTML = "";
+
+    result.data.skills.forEach(skill => {
+        skills.innerHTML += `<li>${skill}</li>`;
+    });
+
+    // Careers
+    const careers = document.getElementById("careerList");
+    careers.innerHTML = "";
+
+    result.data.careers.forEach(career => {
+        careers.innerHTML += `<li>${career}</li>`;
+    });
+
+    // Mentor Advice
+    let advice = "";
+
+    switch (result.field) {
+
+        case "Creative":
+            advice =
+                "Practice design daily, create portfolio projects and learn Figma, Canva and Adobe tools.";
+            break;
+
+        case "Tech":
+            advice =
+                "Focus on HTML, CSS, JavaScript and build real projects every week. Learn Git and AI tools.";
+            break;
+
+        case "Social":
+            advice =
+                "Improve communication, leadership and public speaking. Volunteer and gain practical experience.";
+            break;
+
+        case "Business":
+            advice =
+                "Develop leadership, marketing and financial skills. Study real businesses and create small projects.";
+            break;
+
+        default:
+            advice =
+                "Continue learning consistently and keep improving your skills.";
+    }
+
+    document.getElementById("mentorText").innerHTML = advice;
+
+});
+</script>
+
+</body>
+</html>

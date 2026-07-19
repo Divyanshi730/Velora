@@ -1065,5 +1065,21 @@ footer{
 /* Smooth */
 
 *{
+   @media (max-width: 768px){
+
+.hero h1{
+    font-size:30px;
+    line-height:1.15;
+}
+
+.hero{
+    padding:30px 18px;
+}
+
+.hero p{
+    font-size:15px;
+}
+
+}
     transition:background .3s,color .3s,border .3s,transform .3s;
 }
